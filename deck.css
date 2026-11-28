@@ -161,7 +161,11 @@ h3 { font-size: 31px; line-height: 1.17; letter-spacing: -.035em; }
 .packages .tile:nth-child(2) { border-top-color: #7d7b92; }
 .packages .tile:nth-child(3) { border-top-color: #b7684b; }
 .packages h3 { display: flex; justify-content: space-between; align-items: baseline; }
-.packages h3 strong { color: var(--accent); font-size: 42px; }
+.package-price { display: inline-flex; align-items: flex-start; gap: .07em; color: var(--accent); font-size: 42px; line-height: 1; }
+.package-price span { font-size: .5em; line-height: 1; margin-top: .08em; }
+.activity-points { align-items: stretch; }
+.activity-points .tile { padding: 34px; }
+.activity-points h3 { color: var(--accent); margin-bottom: 18px; }
 .packages .tile li { font-size: 23px; }
 .partner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .partner-grid h3 { color: var(--acid); }

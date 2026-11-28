@@ -18,10 +18,11 @@ const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT
 for (let node = textWalker.nextNode(); node; node = textWalker.nextNode()) {
   if (node.parentElement.closest('#phase-copy, #format-next')) continue;
   const trimmed = node.nodeValue.trim();
-  if (!Object.hasOwn(khmer, trimmed)) continue;
+  const key = trimmed.replace(/\s+/g, ' ');
+  if (!Object.hasOwn(khmer, key)) continue;
   const source = node.nodeValue;
   const textNode = node;
-  translations.push({ source: trimmed, update: value => { textNode.nodeValue = source.replace(trimmed, value); } });
+  translations.push({ source: key, update: value => { textNode.nodeValue = source.replace(trimmed, value); } });
 }
 for (const element of document.querySelectorAll('[title], [aria-label], img[alt]')) {
   for (const attribute of ['title', 'aria-label', 'alt']) {
