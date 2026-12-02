@@ -83,13 +83,14 @@ const indicators = phases.map(() => {
   document.querySelector('#phase-progress').append(dot);
   return dot;
 });
-const tokens = Array.from({ length: 20 }, () => {
+const divisionSizes = divisionButtons.map(button => Number(button.dataset.division));
+const tokens = Array.from({ length: Math.max(...divisionSizes) }, () => {
   const token = document.createElement('span');
   token.className = 'player-token';
   formatField.append(token);
   return token;
 });
-let fieldSize = 20;
+let fieldSize = Number(divisionButtons.find(button => button.getAttribute('aria-pressed') === 'true').dataset.division);
 let phaseIndex = 0;
 
 function showFormat(index, animate = true) {
@@ -101,11 +102,13 @@ function showFormat(index, animate = true) {
   phaseDetail.textContent = t(phase.detail);
   formatNext.firstChild.nodeValue = t(phase.next) + ' ';
   const showingSeeds = index >= 2;
+  const rows = Math.ceil(fieldSize / 12);
+  const columns = Math.ceil(fieldSize / rows);
 
   tokens.forEach((token, position) => {
     const seed = position + 1;
-    let x = 5 + (position % 10) * 10;
-    let y = fieldSize === 10 ? 50 : position < 10 ? 26 : 74;
+    let x = ((position % columns + .5) / columns) * 100;
+    let y = ((Math.floor(position / columns) + .5) / rows) * 100;
     let label = '';
     let state = position < fieldSize ? 'field-player' : 'out';
     if (showingSeeds) {
