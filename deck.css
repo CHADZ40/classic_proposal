@@ -105,20 +105,20 @@ h3 { font-size: 31px; line-height: 1.17; letter-spacing: -.035em; }
 }
 .opening-monument {
   position: absolute;
-  left: -178px;
-  top: -22px;
-  width: 778px;
+  left: -180px;
+  top: -26px;
+  width: 880px;
   height: auto;
-  opacity: .51;
+  opacity: .40;
   pointer-events: none;
   mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse at 50% 57%, #000 34%, #000b 55%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 49% 38%, #000 39%, #000d 56%, transparent 79%);
 }
 .opening-title {
   font-size: 94px;
   margin-bottom: 33px;
   white-space: nowrap;
-  text-shadow: 0 3px 18px #16101e;
+  text-shadow: 0 2px 5px #16101e, 0 4px 20px #16101e;
 }
 .opening-title span {
   color: var(--paper);
@@ -140,7 +140,10 @@ html[lang="km"] .opening-title span { letter-spacing: 0; }
   background: linear-gradient(90deg, #16101e 0%, #16101ec2 22%, #16101e12 70%),
               linear-gradient(0deg, #16101eb5 0%, transparent 42%);
 }
-.opening .cover-photo { mask-image: linear-gradient(90deg, transparent, #000 48%); }
+.opening .cover-photo {
+  opacity: .83;
+  mask-image: linear-gradient(90deg, transparent, #000 59%);
+}
 .opening .cover-photo::after {
   background: linear-gradient(180deg, #16101ed1 0%, #16101e30 17%, transparent 34%, transparent 72%, #16101eb5 100%);
 }
@@ -173,10 +176,7 @@ html[lang="km"] .opening-title span { letter-spacing: 0; }
   background: var(--print-stock);
   color: var(--print-ink);
   box-shadow: 1px 3px 5px #261b2926, 0 0 0 1px #28202b18;
-  rotate: var(--tilt, -1.5deg);
 }
-.member:nth-child(3n) { --tilt: 2deg; }
-.member:nth-child(3n + 1) { --tilt: -.5deg; }
 :is(.member, .learn-gallery figure) img {
   display: block;
   width: 100%;
@@ -241,11 +241,9 @@ html[lang="km"] .opening-title span { letter-spacing: 0; }
   grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: 8px;
   padding: 8px 9px 2px;
-  rotate: -.75deg;
   background: var(--print-stock);
   box-shadow: 1px 4px 8px #34243823, 0 0 0 1px #34243815;
 }
-.lineup-strip:nth-child(even) { rotate: .65deg; }
 .lineup-strip:first-child::before, .lineup-strip:last-child::after {
   content: "";
   position: absolute;
@@ -270,7 +268,7 @@ html[lang="km"] .opening-title span { letter-spacing: 0; }
   color: var(--print-ink);
 }
 .lineup-signature { display: grid; place-items: center; }
-.lineup-signature img { display: block; width: 76%; height: auto; rotate: -5deg; }
+.lineup-signature img { display: block; width: 76%; height: auto; }
 html[lang="km"] #team h2 { font-size: 57px; line-height: 1.35; }
 html[lang="km"] :is(.team-founded span, .team-scorecard dt, .team-story h3) { letter-spacing: 0; }
 html[lang="km"] .team-story p { font-size: 29px; line-height: 1.55; letter-spacing: 0; }
@@ -327,10 +325,10 @@ html[lang="km"] .team-story .team-origin { font-size: 21px; }
   font-weight: 650;
   line-height: 1.3;
 }
-.learn-gallery figure:nth-child(1) { --tilt: -5deg; width: 52%; top: 4%; left: 2%; }
-.learn-gallery figure:nth-child(2) { --tilt: 6deg; width: 43%; top: 1%; right: 1%; }
-.learn-gallery figure:nth-child(3) { --tilt: -3deg; width: 43%; bottom: 2%; left: 2%; }
-.learn-gallery figure:nth-child(4) { --tilt: 3deg; width: 54%; bottom: 0; right: 1%; }
+.learn-gallery figure:nth-child(1) { width: 52%; top: 4%; left: 2%; }
+.learn-gallery figure:nth-child(2) { width: 43%; top: 1%; right: 1%; }
+.learn-gallery figure:nth-child(3) { width: 43%; bottom: 2%; left: 2%; }
+.learn-gallery figure:nth-child(4) { width: 54%; bottom: 0; right: 1%; }
 .learn-gallery figure:first-child::before, .portrait-grid .featured::before {
   content: "";
   position: absolute;
@@ -648,11 +646,9 @@ dialog li button[aria-current="step"] { color: var(--acid); border-color: var(--
 .portrait-grid figcaption { display: grid; gap: 4px; padding: 10px 6px 14px; text-align: center; }
 .portrait-grid strong { font-size: 27px; line-height: 1.1; }
 .portrait-grid span { font: 600 18px/1.35 "Deck Khmer", system-ui, sans-serif; color: #553d72; }
-.portrait-grid .featured { --tilt: -3deg; padding: 12px 12px 0; z-index: 1; }
+.portrait-grid .featured { padding: 12px 12px 0; z-index: 1; }
 .portrait-grid .featured img { height: 414px; object-position: var(--focus, 50% 28%); }
 .portrait-grid .featured strong { font-size: 36px; }
-.portrait-grid:not(.portrait-grid--dense) .member:nth-child(even) { translate: 0 -36px; }
-.portrait-grid:not(.portrait-grid--dense) .member:nth-child(odd):not(.featured) { translate: 0 38px; }
 .sponsor-portraits { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 17px; }
 .sponsor-portraits .member:not(.featured) img { height: 312px; }
 .portrait-grid--dense {
@@ -665,6 +661,49 @@ dialog li button[aria-current="step"] { color: var(--acid); border-color: var(--
 .portrait-grid--dense .member:not(.featured) img { height: 163px; }
 .portrait-grid--dense .member:not(.featured) figcaption { min-height: 48px; padding: 5px 1px; align-content: center; }
 .portrait-grid--dense .member:not(.featured) strong { font-size: 21px; }
+
+/* Core members use the original captain feature and four side-by-side photo captions. */
+.core { gap: 35px; }
+.core .portrait-grid {
+  grid-template-columns: 1fr 1.03fr 1.03fr;
+  grid-template-rows: repeat(2, 251px);
+  align-items: stretch;
+  gap: 17px;
+  min-height: 0;
+  padding: 0;
+}
+.core .member {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--paper);
+  box-shadow: none;
+}
+.core .member img { height: 100%; min-height: 0; }
+.core .member figcaption {
+  align-self: center;
+  gap: 10px;
+  padding: 19px;
+  text-align: left;
+  font-family: "Deck Khmer", system-ui, sans-serif;
+}
+.core .member strong { font-size: 31px; line-height: 1.13; letter-spacing: -.035em; }
+.core .member span { font-size: 20px; font-weight: 500; color: var(--acid); }
+.core .featured { display: block; grid-row: span 2; border-color: #a0ab60; }
+.core .featured::before { content: none; }
+.core .featured::after {
+  content: "";
+  position: absolute;
+  inset: 32% 0 0;
+  background: linear-gradient(transparent, #151120ed);
+  pointer-events: none;
+}
+.core .featured figcaption { position: absolute; z-index: 1; inset: auto 0 0; padding: 27px; }
+.core .featured strong { font-size: 43px; }
 
 /* Khmer presentation mode */
 @font-face {
