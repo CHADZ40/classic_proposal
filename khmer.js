@@ -1,4 +1,7 @@
 const khmer = {
+  "Monument photograph": "រូបថតវិមានឯករាជ្យ",
+  "Tournament proposal": "សំណើរៀបចំការប្រកួត",
+  "Open Championship": "ការប្រកួតជើងឯកបើកទូលាយ",
   "Team Classic Rollers · Tournament proposal": "ក្រុម Classic Rollers · សំណើរៀបចំការប្រកួត",
   "Phnom Penh": "ភ្នំពេញ",
   "Tenpin": "ប៊ូលីងដប់ពិន",
